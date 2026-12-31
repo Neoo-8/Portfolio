@@ -1,197 +1,939 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Neo Legodi — Portfolio</title>
-  <meta name="description" content="Neo Legodi — Software Development student. Portfolio showcasing projects, skills and contact." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Neo Legodi | Software Developer Portfolio</title>
+
+  <meta name="description" content="Neo Legodi - Final-year Software Development student at IIE Rosebank College. Explore my software development projects, technical skills and professional journey.">
+
+  <meta name="author" content="Neo Legodi">
+  <meta name="theme-color" content="#071023">
+
   <style>
-    :root{
-      --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);
-      --maxW:1100px;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    :root {
+      --bg: #071023;
+      --card: #0b1220;
+      --accent: #06b6d4;
+      --accent-hover: #22d3ee;
+      --muted: #94a3b8;
+      --text: #e6eef6;
+      --border: rgba(255,255,255,0.07);
+      --glass: rgba(255,255,255,0.035);
+      --maxW: 1150px;
+
+      font-family: Inter, ui-sans-serif, system-ui,
+        -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;background:linear-gradient(180deg,#071023 0%, #07102b 60%);color:#e6eef6;display:flex;justify-content:center;padding:40px 20px}
-    .wrap{width:100%;max-width:var(--maxW)}
-    header{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:center;margin-bottom:28px}
-    .me{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:28px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
-    .avatar{width:92px;height:92px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:#051021}
-    h1{margin:0;font-size:22px}
-    h2{margin:0;font-size:14px;color:var(--muted)}
-    .links{margin-top:12px;display:flex;gap:8px}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);cursor:pointer;text-decoration:none;color:inherit;font-size:14px}
-    .main{display:grid;grid-template-columns:1fr 360px;gap:24px}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
-    .section{margin-bottom:18px}
-    .skills{display:flex;flex-wrap:wrap;gap:8px}
-    .skill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px;border:1px solid rgba(255,255,255,0.02)}
-    .projects{display:flex;flex-direction:column;gap:12px}
-    .project{display:flex;flex-direction:column;border-radius:10px;padding:12px;background:linear-gradient(180deg, rgba(6,182,212,0.02), transparent);border:1px solid rgba(6,182,212,0.06)}
-    .project h3{margin:0;font-size:16px}
-    .muted{color:var(--muted);font-size:13px}
-    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
-    /* responsive */
-    @media (max-width:880px){header{grid-template-columns:1fr} .main{grid-template-columns:1fr} .links{flex-wrap:wrap}}
-    /* small utilities */
-    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:8px}
-    .contact-form button{margin-top:10px;padding:10px 12px;border-radius:8px;border:none;background:var(--accent);color:#04202a;font-weight:700;cursor:pointer}
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #071023 0%, #07102b 100%);
+      color: var(--text);
+      padding: 35px 20px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--maxW);
+      margin: auto;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.025),
+        transparent
+      );
+      background-color: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.25);
+    }
+
+    .me {
+      padding: 30px;
+    }
+
+    .identity {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #051021;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: 27px;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 0 0 14px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 12px;
+    }
+
+    h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 9px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #04202a;
+      font-weight: 700;
+      border: none;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      color: #04202a;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 22px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      color: var(--text);
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(6,182,212,0.07);
+      border: 1px solid rgba(6,182,212,0.13);
+      color: #b9eaf1;
+      font-size: 12px;
+    }
+
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project {
+      padding: 17px;
+      border-radius: 11px;
+      background: rgba(6,182,212,0.025);
+      border: 1px solid rgba(6,182,212,0.10);
+      transition: 0.25s;
+    }
+
+    .project:hover {
+      border-color: rgba(6,182,212,0.4);
+      transform: translateY(-2px);
+    }
+
+    .project h3 {
+      margin-bottom: 7px;
+    }
+
+    .tech {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .project p {
+      margin: 9px 0;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #04202a;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: var(--accent-hover);
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .side-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .side-links .btn {
+      justify-content: flex-start;
+    }
+
+    .availability {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.18);
+      color: #86efac;
+      font-size: 11px;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .me {
+        padding: 20px;
+      }
+
+      .identity {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .links {
+        gap: 7px;
+      }
+
+      .btn {
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <header>
-      <div class="me card">
-        <div style="display:flex;gap:16px;align-items:center">
-          <div class="avatar">NL</div>
-          <div>
-            <h1>Neo Legodi</h1>
-            <h2>Software Development Student — IIE Rosebank College (Diploma, 2027 expected)</h2>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="me card">
+
+      <div class="identity">
+
+        <div class="avatar">NL</div>
+
+        <div>
+          <h1>Neo Legodi</h1>
+
+          <p class="subtitle">
+            Aspiring Software Developer
+          </p>
+
+          <h2>
+            Final-Year IT Student — IIE Rosebank College
+          </h2>
+
+          <div class="links">
+            <a class="btn" href="#about">About</a>
+            <a class="btn" href="#projects">Projects</a>
+            <a class="btn primary"
+               href="assets/Neo_Legodi_Resume-1.pdf"
+               download>
+              Download CV ↓
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="muted" style="margin-top:20px">
+        Johannesburg, South Africa
+        • +27 72 078 9094
+        • jneo83771@gmail.com
+      </p>
+
+      <div class="links">
+
+        <a class="btn"
+           href="https://github.com/Neoo-8"
+           target="_blank"
+           rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+        <a class="btn"
+           href="https://www.linkedin.com/in/neo-legodi"
+           target="_blank"
+           rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- PROFILE -->
+
+    <div class="card">
+
+      <h3>Professional Profile</h3>
+
+      <p class="muted">
+        Motivated and detail-oriented final-year Diploma in
+        Information Technology (Software Development) student
+        at IIE Rosebank College.
+
+        Strong academic performer with distinctions in
+        Programming, Database Systems and Operating Systems.
+
+        Practical experience developing software and responsive
+        web applications using C#, ASP.NET Core, HTML, CSS,
+        JavaScript and SQL Server.
+
+        Passionate about technology, problem-solving and
+        continuous learning. Seeking software development
+        internships, graduate programmes and junior developer
+        opportunities to gain industry experience and contribute
+        to meaningful technology solutions.
+      </p>
+
+      <div style="margin-top:18px">
+
+        <h4>Education</h4>
+
+        <p class="muted">
+          Diploma in Information Technology
+          (Software Development)<br>
+          IIE Rosebank College<br>
+          February 2025 – Present<br>
+          Expected completion: 2027
+        </p>
+
+      </div>
+
+      <div style="margin-top:16px">
+
+        <h4>Technical Skills</h4>
+
+        <div class="skills">
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS3</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">Java</span>
+          <span class="skill">C#</span>
+          <span class="skill">Python (Learning)</span>
+          <span class="skill">SQL Server</span>
+          <span class="skill">SQLite</span>
+          <span class="skill">ASP.NET Core</span>
+          <span class="skill">Entity Framework Core</span>
+          <span class="skill">Git & GitHub</span>
+          <span class="skill">VS Code</span>
+          <span class="skill">Responsive Design</span>
+          <span class="skill">Object-Oriented Programming</span>
+          <span class="skill">Database Systems</span>
+          <span class="skill">SDLC</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main">
+
+    <div>
+
+      <!-- ABOUT -->
+
+      <section id="about" class="card section">
+
+        <h2 class="section-heading">About Me</h2>
+
+        <p class="muted">
+          I'm Neo Legodi, a Software Development student at
+          IIE Rosebank College with a strong interest in software
+          engineering, web development and emerging technologies.
+
+          I enjoy building applications, exploring new technologies
+          and applying what I learn to practical projects.
+
+          Through my academic journey, I have gained experience
+          working with programming languages, databases,
+          web technologies and software development concepts.
+
+          My goal is to become a skilled software developer,
+          contribute to innovative projects and continue growing
+          within the technology industry.
+        </p>
+
+        <div class="links">
+          <a class="btn" href="#projects">Explore Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+
+      </section>
+
+      <!-- PROJECTS -->
+
+      <section id="projects" class="card section">
+
+        <h2 class="section-heading">Featured Projects</h2>
+
+        <div class="projects">
+
+          <!-- RACEDAY -->
+
+          <article class="project">
+
+            <h3>RaceDay – Event Management Platform</h3>
+
+            <p class="tech">
+              C# | ASP.NET Core | Entity Framework Core |
+              SQL Server | ASP.NET Core MVC
+            </p>
+
+            <p class="muted">
+              Developed a full-stack event management platform
+              designed for the South African road running,
+              walking and cycling community.
+
+              The platform supports event management,
+              participant registration, enrolments and
+              results management.
+
+              Built using ASP.NET Core Web API, Entity Framework
+              Core and SQL Server, with an MVC frontend
+              consuming the API.
+            </p>
+
             <div class="links">
-              <a class="btn" href="#about">About</a>
-              <a class="btn" href="#projects">Projects</a>
-              <a class="btn" id="resumeBtn" href="assets/Neo_Legodi_Resume-1.pdf" download>Download Resume</a>
+              <a class="btn"
+                 href="https://github.com/Neoo-8"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                GitHub Profile ↗
+              </a>
             </div>
-          </div>
+
+          </article>
+
+          <!-- PORTFOLIO -->
+
+          <article class="project">
+
+            <h3>Personal Portfolio Website</h3>
+
+            <p class="tech">
+              HTML | CSS | JavaScript
+            </p>
+
+            <p class="muted">
+              Designed and developed a responsive personal
+              portfolio website to showcase my technical
+              skills, academic journey, projects and
+              professional development.
+            </p>
+
+            <div class="links">
+
+              <a class="btn"
+                 href="https://neoo-8.github.io/Portfolio/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Live Website ↗
+              </a>
+
+              <a class="btn"
+                 href="https://github.com/Neoo-8/Portfolio"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Source Code ↗
+              </a>
+
+            </div>
+
+          </article>
+
+          <!-- CYBERSECURITY CHATBOT -->
+
+          <article class="project">
+
+            <h3>CyberSecurity Awareness Chatbot</h3>
+
+            <p class="tech">
+              C# | .NET | WPF | Windows Forms
+            </p>
+
+            <p class="muted">
+              Developed an interactive CyberSecurity Awareness
+              Chatbot designed to educate users about common
+              cybersecurity threats and encourage safer
+              online practices.
+
+              The application introduces users to important
+              cybersecurity topics, including phishing,
+              password security, online safety and cyber threats.
+
+              Developed using C# with a graphical user interface
+              to provide an interactive user experience.
+            </p>
+
+            <div class="links">
+
+              <a class="btn"
+                 href="https://github.com/Neoo-8"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                GitHub Profile ↗
+              </a>
+
+            </div>
+
+          </article>
+
         </div>
-        <p class="muted" style="margin-top:12px">Johannesburg, South Africa • +27 72 078 9094 • jneo83771.gmail.com</p>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <a class="btn" href="https://github.com/Neoo-8" target="_blank">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/neo-legodi" target="_blank">LinkedIn</a>
-        </div>  
+
+      </section>
+
+      <!-- CERTIFICATES -->
+
+      <section class="card section">
+
+        <h2 class="section-heading">
+          Certificates & Professional Development
+        </h2>
+
+        <ul class="muted">
+
+          <li>
+            Certificate in Full Stack Development –
+            FNB App Academy (2025)
+          </li>
+
+          <li>
+            GenAI Course for Software Engineers –
+            WeThinkCode (2025)
+          </li>
+
+          <li>
+            Cyber Job Simulation –
+            Deloitte (2025)
+          </li>
+
+          <li>
+            Bitcoin Lightning Developer (2026)
+          </li>
+
+          <li>
+            Virtual Assistant Certification –
+            ALX (2026)
+          </li>
+
+          <li>
+            Certificate in Digital Entrepreneurial Development Skills –
+            UJ App Academy (2026)
+          </li>
+
+        </ul>
+
+      </section>
+
+      <!-- EXPERIENCE -->
+
+      <section class="card section">
+
+        <h2 class="section-heading">
+          Leadership & Campus Involvement
+        </h2>
+
+        <h3>Social Wellness Sub-Committee Member</h3>
+
+        <p class="tech">
+          IIE Rosebank College | March 2026 – Present
+        </p>
+
+        <ul class="muted">
+
+          <li>
+            Participate in student wellness initiatives
+            and campus engagement activities.
+          </li>
+
+          <li>
+            Support the coordination of student events
+            and awareness campaigns.
+          </li>
+
+          <li>
+            Promote student well-being, inclusivity
+            and a positive campus environment.
+          </li>
+
+          <li>
+            Contribute to initiatives that encourage
+            student participation and community building.
+          </li>
+
+        </ul>
+
+      </section>
+
+      <!-- CONTACT -->
+
+      <section id="contact" class="card section">
+
+        <h2 class="section-heading">Get In Touch</h2>
+
+        <p class="muted">
+          I'm open to software development internships,
+          graduate programmes, collaborative projects
+          and professional opportunities.
+
+          Feel free to send me a message.
+        </p>
+
+        <form class="contact-form" onsubmit="sendMail(event)">
+
+          <label for="name">Your Name</label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Enter your name"
+            required
+          >
+
+          <label for="email">Your Email</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            required
+          >
+
+          <label for="message">Your Message</label>
+          <textarea
+            id="message"
+            rows="5"
+            placeholder="Hi Neo, I came across your portfolio..."
+            required
+          ></textarea>
+
+          <button type="submit">
+            Send Message →
+          </button>
+
+          <p class="muted" id="formNote">
+            Your email application will open with your
+            message prepared.
+          </p>
+
+        </form>
+
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+
+    <aside>
+
+      <div class="card section">
+
+        <h3>Professional Attributes</h3>
+
+        <p class="muted">
+          • Problem-solving<br>
+          • Fast learner<br>
+          • Attention to detail<br>
+          • Communication<br>
+          • Team collaboration<br>
+          • Adaptability<br>
+          • Continuous learning
+        </p>
+
       </div>
-      <div class="card" style="height:100%">
-        <h3 style="margin:0 0 8px 0">Profile</h3>
-        <p class="muted">Motivated and curious first-year Software Development student with a strong passion for technology and continuous learning. Fast learner with a solid work ethic and attention to detail. Seeking internships and hands-on opportunities.</p>
-        <div style="margin-top:14px">
-          <h4 style="margin:0 0 8px 0">Education</h4>
-          <p class="muted" style="margin:0">Diploma in Software Development — IIE Rosebank College (Feb 2025 - Present )</p>
-        </div>
-        <div style="margin-top:12px">
-          <h4 style="margin:0 0 8px 0">Skills</h4>
-          <div class="skills">
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript </div>
-            <div class="skill">Java </div>
-            <div class="skill">C# </div>
-            <div class="skill">Python (Learning)</div>
-            <div class="skill">Git & GitHub</div>
-            <div class="skill">VS Code</div>
-            <div class="skill">Responsive Design</div>
-          </div>
-        </div>
-      </div>
-    </header>
 
-    <main class="main">
-      <div>
-        <section id="about" class="card section">
-          <h2 style="margin-top:0">About Me</h2>
-          <p class="muted">I'm Neo currently studying software development at IIE Rosebank College. I enjoy building small web projects to practise JavaScript and responsive design. I am open to internships and collaborative projects where I can apply my learning and grow as a developer.</p>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <a class="btn" href="#projects">See Projects</a>
-            <a class="btn" href="#contact">Contact Me</a>
-          </div>
-        </section>
+      <div class="card section">
 
-        <section id="projects" class="card section">
-          <h2 style="margin-top:0">Selected Projects</h2>
-          <div class="projects">
-            <article class="project">
-              <h3>Personal Portfolio Website</h3>
-              <p class="muted">HTML | CSS | JavaScript </p>
-              <p class="muted">Created a simple, responsive website to showcase my learning journey. Includes About, Projects, and Contact form.</p>
-              <div style="margin-top:8px;display:flex;gap:8px">
-                <a class="btn" href="#" onclick="alert('Local demo: paste this project into a folder and open the HTML file in your browser')">Live demo</a>
-                <a class="btn" href="https://github.com/Neoo-8" target="_blank">View on GitHub</a>
-              </div>
-            </article>
+        <h3>Career Opportunities</h3>
 
-            <article class="project">
-              <h3>Basic Calculator Web App</h3>
-              <p class="muted">JavaScript | HTML | CSS</p>
-              <p class="muted">Built a functional calculator app to practise functions, event listeners, and layout styling.</p>
-            </article>
+        <span class="availability">
+          Open to opportunities
+        </span>
 
-            <!-- Future projects can be added here -->
-          </div>
-        </section>
+        <p class="muted">
+          Interested in:
 
-        <section class="card section">
-          <h2 style="margin-top:0">Certificates & Courses</h2>
-          <ul class="muted">
-            <li>Certificate in Full Stack Development – FNB App Academy, (2025) </li>
-            <li>GenAI Course for Software Engineers, WeThinkCode, (2025) </li>
-            <li>Cyber Job Simulation, Deloitte, (2025)  </li>
-            <li>Bitcoin Lightning Developer, (2026) </li>
-          </ul>
-        </section>
-
-        <section class="card section" id="contact">
-          <h2 style="margin-top:0">Contact</h2>
-          <p class="muted">I'm open to internships, collaboration, and freelance opportunities. Send me a message:</p>
-          <form class="contact-form" onsubmit="sendMail(event)">
-            <label class="muted">Your name</label>
-            <input required id="name" placeholder="Your name" />
-            <label class="muted">Your email</label>
-            <input required id="email" type="email" placeholder="you@example.com" />
-            <label class="muted">Message</label>
-            <textarea required id="message" rows="4" placeholder="Hi Neo I saw your portfolio and..."></textarea>
-            <button type="submit">Send email</button>
-            <p id="formNote" class="muted" style="margin-top:8px;font-size:13px">This button opens your email client (mailto). To receive messages directly on this site you'll need a server or Form service (GitHub Forms, Formspree, Netlify Forms).</p>
-          </form>
-        </section>
+          <br><br>
+          • Software Development Internships
+          <br>
+          • Graduate Programmes
+          <br>
+          • Junior Software Developer Roles
+          <br>
+          • IT Learnerships
+          <br>
+          • Technical Support Opportunities
+        </p>
 
       </div>
 
-      <aside>
-        <div class="card section">
-          <h3 style="margin-top:0">Profile & Attributes</h3>
-          <p class="muted">Fast learner · Good communicator · Pays attention to detail · Passionate about technology</p>
+      <div class="card section">
+
+        <h3>Quick Links</h3>
+
+        <div class="side-links">
+
+          <a class="btn"
+             href="assets/Neo_Legodi_Resume-1.pdf"
+             download>
+            Download Resume (PDF) ↓
+          </a>
+
+          <a class="btn"
+             href="https://github.com/Neoo-8"
+             target="_blank"
+             rel="noopener noreferrer">
+            GitHub Profile ↗
+          </a>
+
+          <a class="btn"
+             href="https://www.linkedin.com/in/neo-legodi"
+             target="_blank"
+             rel="noopener noreferrer">
+            LinkedIn Profile ↗
+          </a>
+
+          <a class="btn" href="#contact">
+            Contact Me
+          </a>
+
         </div>
 
-        <div class="card section">
-          <h3 style="margin-top:0">Availability</h3>
-          <p class="muted">Currently seeking internships or assistance roles. Available to start immediately for short-term projects and internships.</p>
-        </div>
+      </div>
 
-        <div class="card section">
-          <h3 style="margin-top:0">Quick links</h3>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <a class="btn" href="assets/Neo_Legodi_Resume-1.pdf" download>Download Resume (PDF)</a>
-            <a class="btn" href="https://github.com/Neoo-8" target="_blank">GitHub profile</a>
-            <a class="btn" href="https://linkedin.com/in/neoo-legodi-596268362" target="_blank">LinkedIn profile</a>
-          </div>
-        </div>
-      </aside>
-    </main>
+    </aside>
 
-    <footer>
-      Made with care • Neo Legodi • <span class="muted">Johannesburg</span>
-    </footer>
-  </div>
+  </main>
 
-  <script>
-    function sendMail(e){
-      e.preventDefault();
-      const name=document.getElementById('name').value.trim();
-      const email=document.getElementById('email').value.trim();
-      const message=document.getElementById('message').value.trim();
-      const subject=encodeURIComponent('Portfolio contact from ' + name);
-      const body=encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
-      window.location.href = 'mailto:jneo83771.gmail.com?subject=' + subject + '&body=' + body;
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      Designed & Developed by
+      <strong>Neo Legodi</strong>
+    </p>
+
+    <p>
+      Johannesburg, South Africa ·
+      <span id="year"></span>
+    </p>
+
+    <p>
+      Building. Learning. Growing.
+    </p>
+
+  </footer>
+
+</div>
+
+<script>
+
+  // Contact form
+
+  function sendMail(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please complete all fields.");
+      return;
     }
 
-    // small UX: update resume link if the uploaded resume is available
-    (function(){
-      const rbtn=document.getElementById('resumeBtn');
-      // if file not found when hosted, user can place resume in assets/ folder
-      rbtn.addEventListener('click', (ev)=>{
-        // no-op so the link works normally
-      })
-    })();
-  </script>
+    const recipient = "jneo83771@gmail.com";
+
+    const subject = encodeURIComponent(
+      "Portfolio enquiry from " + name
+    );
+
+    const body = encodeURIComponent(
+      "Name: " + name +
+      "\nEmail: " + email +
+      "\n\nMessage:\n" + message
+    );
+
+    window.location.href =
+      "mailto:" + recipient +
+      "?subject=" + subject +
+      "&body=" + body;
+
+  }
+
+  // Automatic copyright year
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
